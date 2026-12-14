@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letterboxd Movie Finder</title>
+    <link rel="stylesheet" href="./css/main.css">
+  </head>
+  <body>
+    <main id="app" class="app">
+      <header class="app-header">
+        <h1 class="app-title">Movie Finder</h1>
+        <form id="username-form" class="username-form">
+          <label for="username-input">Letterboxd username</label>
+          <div class="username-row">
+            <input id="username-input" class="username-input" type="text" autocomplete="username" required>
+            <button id="submit-button" class="submit-button" type="submit">Submit</button>
+          </div>
+        </form>
+      </header>
+
+      <section id="progress-section" class="progress-section is-hidden" aria-live="polite">
+        <div id="progress-status" class="progress-status"></div>
+        <progress id="progress-bar" class="progress-bar" value="0" max="100"></progress>
+      </section>
+
+      <section id="source-section" class="source-section is-hidden">
+        <h2 class="section-title">Choose lists</h2>
+        <div id="watchlist-option" class="watchlist-option"></div>
+        <div id="lists-container" class="lists-container"></div>
+        <button id="retrieve-button" class="retrieve-button" type="button">Retrieve movies</button>
+      </section>
+
+      <section id="controls-section" class="controls-section is-hidden">
+        <button id="filters-toggle" class="filters-toggle" type="button" aria-expanded="false">
+          <span>Filters</span>
+          <span id="filters-chevron" class="filters-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+
+        <div id="filters-panel" class="filters-panel is-hidden">
+          <div class="filters-grid">
+            <fieldset class="filter-group">
+              <legend>Release country</legend>
+              <select id="country-select" class="country-select"></select>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Release status</legend>
+              <label><input id="digital-filter" type="checkbox"> Released digitally</label>
+              <label><input id="theatrical-filter" type="checkbox"> Released theatrically</label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Maximum runtime</legend>
+              <input id="runtime-slider" type="range" min="0" max="300" step="5" value="300">
+              <output id="runtime-output" for="runtime-slider">300 min</output>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Genres</legend>
+              <div id="genre-filter" class="option-filter"></div>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Streaming services</legend>
+              <div id="provider-filter" class="option-filter"></div>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Countries of origin</legend>
+              <div id="origin-filter" class="option-filter"></div>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Primary languages</legend>
+              <div id="language-filter" class="option-filter"></div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="sort-row">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select" class="sort-select">
+            <option value="theatrical-desc">Newest theatrical release</option>
+            <option value="theatrical-asc">Oldest theatrical release</option>
+            <option value="digital-desc">Newest digital release</option>
+            <option value="digital-asc">Oldest digital release</option>
+            <option value="runtime-desc">Longest runtime</option>
+            <option value="runtime-asc">Shortest runtime</option>
+            <option value="title-asc">Title A-Z</option>
+            <option value="title-desc">Title Z-A</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="results-section" class="results-section">
+        <div id="results-count" class="results-count"></div>
+        <div id="movies-list" class="movies-list"></div>
+      </section>
+
+      <div id="tooltip" class="movie-tooltip is-hidden" role="dialog" aria-modal="false"></div>
+    </main>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #14181c;
+  color: #f4f4f4;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.app {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+.app-header { margin-bottom: 24px; }
+.app-title { margin: 0 0 16px; }
+.username-form label { display: block; margin-bottom: 8px; }
+.username-row { display: flex; gap: 8px; }
+.username-input, .country-select, .sort-select {
+  min-height: 42px;
+  border: 1px solid #4b5661;
+  border-radius: 6px;
+  background: #20272e;
+  color: #fff;
+  padding: 8px 10px;
+}
+.username-input { width: min(420px, 100%); }
+.submit-button, .retrieve-button, .filters-toggle {
+  min-height: 42px;
+  border: 0;
+  border-radius: 6px;
+  background: #00b020;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 14px;
+}
+
+.is-hidden { display: none !important; }
+.progress-section { margin: 16px 0; }
+.progress-status { margin-bottom: 8px; }
+.progress-bar { width: 100%; height: 12px; }
+
+.source-section, .controls-section {
+  margin: 16px 0 24px;
+  border: 1px solid #39424b;
+  border-radius: 8px;
+  background: #1b2228;
+  padding: 16px;
+}
+.section-title { margin-top: 0; }
+.lists-container { display: grid; gap: 8px; margin: 12px 0 16px; }
+.watchlist-option label, .list-option label { cursor: pointer; }
+
+.filters-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #303943;
+}
+.filters-chevron { transition: transform 150ms ease; }
+.filters-toggle[aria-expanded="true"] .filters-chevron { transform: rotate(180deg); }
+.filters-panel { margin-top: 16px; }
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.filter-group {
+  min-width: 0;
+  border: 1px solid #39424b;
+  border-radius: 6px;
+}
+.filter-group label { display: block; margin: 6px 0; }
+.option-filter { max-height: 180px; overflow: auto; }
+.option-filter button {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  border: 1px solid #4b5661;
+  border-radius: 4px;
+  background: #20272e;
+  color: #fff;
+  padding: 6px 8px;
+  text-align: left;
+  cursor: pointer;
+}
+.option-filter button.filter-selected { background: #00b020; border-color: #00b020; }
+.option-filter button.filter-excluded { background: #b00020; border-color: #b00020; }
+.sort-row { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+
+.results-count { margin-bottom: 10px; color: #b9c3cc; }
+.movies-list { display: grid; gap: 10px; }
+.movie-card {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 52px;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid #39424b;
+  border-radius: 8px;
+  background: #1b2228;
+  padding: 10px;
+}
+.movie-poster { width: 92px; height: 138px; object-fit: cover; border-radius: 4px; background: #303943; }
+.movie-details { min-width: 0; }
+.movie-title-button {
+  border: 0;
+  background: transparent;
+  color: #40bcf4;
+  cursor: pointer;
+  font-size: 1.08rem;
+  font-weight: 700;
+  padding: 0;
+  text-align: left;
+}
+.movie-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin-top: 8px; color: #d4dce3; }
+.letterboxd-button {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 6px;
+  background: #14181c;
+  cursor: pointer;
+  padding: 6px;
+}
+.letterboxd-button img { width: 100%; height: 100%; object-fit: contain; }
+
+.movie-tooltip {
+  position: fixed;
+  z-index: 20;
+  width: min(360px, calc(100% - 32px));
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid #66717b;
+  border-radius: 8px;
+  background: #20272e;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  padding: 14px;
+}
+.tooltip-line { margin: 6px 0; }
+
+@media (max-width: 640px) {
+  .app { width: min(100% - 20px, 1100px); }
+  .username-row { align-items: stretch; }
+  .movie-card { grid-template-columns: 72px minmax(0, 1fr); }
+  .movie-poster { width: 72px; height: 108px; }
+  .movie-meta { grid-template-columns: 1fr; }
+  .letterboxd-button { grid-column: 2; }
+}
