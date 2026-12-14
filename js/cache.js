@@ -44,14 +44,14 @@ export function setCachedMovie(tmdbId, data) {
   } catch {
     // Cache is optional.
   }
+}
 
-  export function getLastUsername() {
-    return localStorage.getItem(`${CACHE_PREFIX}last-username`) || "";
-  }
+export function getLastUsername() {
+  return localStorage.getItem(`${CACHE_PREFIX}last-username`) || "";
+}
 
-  export function setLastUsername(username) {
-    localStorage.setItem(`${CACHE_PREFIX}last-username`, username);
-  }
+export function setLastUsername(username) {
+  localStorage.setItem(`${CACHE_PREFIX}last-username`, username);
 }
 
 function pruneCache() {
